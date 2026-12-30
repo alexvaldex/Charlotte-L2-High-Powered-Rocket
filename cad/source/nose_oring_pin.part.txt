@@ -1,0 +1,11 @@
+partdown 2
+part "O-ring, pin retainer" {
+  material "Silicone" (density: 0.00115 g/mm3)
+  color "#c2272d"
+  bought
+  designation "AS568-003 silicone O-ring (1.42 ID x 1.52 CS)"
+  // rough: drawn at its stretched size on the 3/32 in pin
+  sketch ring_plan on xz(18.438) { s = circle(d: 4.5, center: [10.75, 12]) - circle(d: 2.4, center: [10.75, 12]) }
+  ring = extrude(ring_plan, 1.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

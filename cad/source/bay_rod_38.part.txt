@@ -1,0 +1,12 @@
+partdown 2
+part "Threaded rod 3/8-16 brass, 18 in" {
+  material "360 brass"
+  color "#c8a64b"
+  bought
+  designation "3/8-16 brass threaded rod, 18 in"
+  param length: length = 457.2 "Rod length"
+  sketch rod_plan on xy(-228.6) { s = circle(d: 9.525) }
+  rod = extrude(rod_plan, length)
+  ends = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 0.8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "C Adafruit Micro-Lipo charger, USB-C" {
+  material "FR4" (density: 0.0019 g/mm3)
+  mass 2 g
+  bought
+  color "#1b1b1f"
+  designation "Adafruit Micro-Lipo charger, USB-C (4410)"
+  // Adafruit 4410 vendor STEP
+  charger = import("nose_micro_lipo.step")
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

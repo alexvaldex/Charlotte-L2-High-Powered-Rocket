@@ -1,0 +1,11 @@
+partdown 2
+part "U-bolt clamp plate" {
+  material "Zinc-plated steel" (density: 0.00785 g/mm3)
+  color "#a9adb2"
+  bought
+  designation ""
+  sketch plate_plan on xy(-637.3) { s = rect(46, 14, center: [0, 42], corner: 3) }
+  plate = extrude(plate_plan, 3)
+  holes = hole(plate.top, at: [[-13, 42], [13, 42]], d: 8.3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

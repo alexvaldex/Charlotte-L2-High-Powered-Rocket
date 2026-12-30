@@ -1,0 +1,23 @@
+partdown 2
+part "Bulkhead, 1/4 in G10 with doubler" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then drill as "Hole saw and drill press"
+  or made by cnc_router
+  or made by waterjet
+  designation "G10 disc 1/4 in x 4.49 in, plus 2-1/4 in x 1/8 in G10 doubler"
+  param thick: length = 6.35 "Thickness"
+  // Disc matches the airframe ID, so it seats on the coupler end and centres the bay
+  sketch disc_plan on xy { s = circle(d: 114.05) }
+  disc = extrude(disc_plan, thick)
+  // Through holes: two rods, the eyebolt, two terminal-strip screws and two wire passes
+  rod_holes = hole(disc.top, at: [[40.56, 0], [-40.56, 0]], d: 9.9)
+  eyebolt_hole = hole(disc.top, at: [0, 0], d: 6.6)
+  strip_screws = hole(disc.top, at: [[23, -30], [-23, -30]], d: 2.9)
+  wire_pass = hole(disc.top, at: [[8, -45], [-8, -45]], d: 3.5)
+  rim = chamfer(edges(disc.top, disc.sides), 0.6)
+  // why: the 450 lbf main-deploy test failed on a single 3/16 in disc; this doubler spreads the eyebolt load (epoxied, inner face)
+  sketch doubler_plan on xy(-3.175) { s = circle(d: 57.15) - circle(d: 6.6) }
+  doubler = extrude(doubler_plan, 3.175)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "B.1 Heltec WiFi LoRa 32 V4" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#16181d"
+  bought
+  mass 11 g
+  designation "Heltec WiFi LoRa 32 V4 (ESP32-S3 + SX1262)"
+  // rough: outline and parts from Heltec's drawing; swap in their STEP when you have it
+  sketch pcb_plan on xz(-19.238) { s = rect(25.4, 51.7, center: [-14, 56.85], corner: 1) }
+  pcb = extrude(pcb_plan, 1.2)
+  // OLED with its black frame
+  sketch oled_frame_plan on xy(53) { s = rect(24.6, 1.6, center: [-14, 20.038]) }
+  oled_frame = extrude(oled_frame_plan, 26.7)
+  color oled_frame.end "#0b0b0c"
+  sketch oled_plan on xy(57) { s = rect(21.8, 0.6, center: [-14, 21.138]) }
+  oled = extrude(oled_plan, 19.7)
+  color oled.end "#1e2a3a"
+  // USB-C, radio shield and IPEX
+  sketch usbc_plan on xy(30) { s = rect(9, 3.2, center: [-14, 20.837]) }
+  usbc = extrude(usbc_plan, 7.3)
+  color usbc.sides "#c3c7cc"
+  color usbc.end "#c3c7cc"
+  color usbc.start "#c3c7cc"
+  sketch shield_plan on xy(39) { s = rect(14, 2, center: [-14, 20.238]) }
+  shield = extrude(shield_plan, 12)
+  color shield.end "#c3c7cc"
+  color shield.sides "#c3c7cc"
+  sketch ipex_plan on xz(-20.637) { s = circle(d: 2.6, center: [-5.5, 80.2]) }
+  ipex = extrude(ipex_plan, 1.4)
+  color ipex.start "#d8b04c"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

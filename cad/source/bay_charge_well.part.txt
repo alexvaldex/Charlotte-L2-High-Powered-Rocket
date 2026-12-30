@@ -1,0 +1,14 @@
+partdown 2
+part "Charge well, 1/2 in PVC cap" {
+  material "PVC" (density: 0.0014 g/mm3)
+  color "#f2f2ef"
+  bought
+  designation "1/2 in Sch 40 PVC cap"
+  // Epoxied to the outer bulkhead face, open end out
+  sketch cap_plan on xy { s = circle(d: 27) }
+  cap = extrude(cap_plan, 22)
+  sketch bore_plan on cap.end { s = circle(d: 21.3) }
+  bore = cut(bore_plan, depth: 18)
+  lip = fillet(edges(cap.start, cap.sides), 1.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

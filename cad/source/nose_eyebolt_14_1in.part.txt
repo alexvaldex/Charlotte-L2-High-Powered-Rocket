@@ -1,0 +1,17 @@
+partdown 2
+part "Forged eyebolt 1/4-20, 1 in shank" {
+  material "1018 steel"
+  color "#9fa5ab"
+  bought
+  designation "1/4-20 forged shoulder eyebolt, 1 in eye, 1 in shank"
+  sketch shank_plan on xy(-25.4) { s = circle(d: 6.35) }
+  shank = extrude(shank_plan, 25.4)
+  sketch collar_plan on xy { s = circle(d: 15.9) }
+  collar = extrude(collar_plan, 3.2)
+  sketch neck_plan on xy(3.2) { s = circle(d: 8.5) }
+  neck = extrude(neck_plan, 2.5)
+  sketch eye_plan on xz { s = circle(d: 38.1, center: [0, 21.075]) - circle(d: 25.4, center: [0, 21.075]) }
+  eye = extrude(eye_plan, 6.35, both: true)
+  soft_eye = fillet(edges(eye.start + eye.end, eye.sides), 2.2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

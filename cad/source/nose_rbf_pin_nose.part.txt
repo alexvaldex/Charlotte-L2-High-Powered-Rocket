@@ -1,0 +1,25 @@
+partdown 2
+part "Pull pin with Remove Before Flight flag" {
+  material "304 stainless"
+  color "#c9ced3"
+  bought
+  designation "Pull pin 3/32 in x 2-1/2 in with ring and RBF flag"
+  // Pin passes the cone wall and the guide, and rests under the middle of the switch lever (pin in = OFF)
+  sketch pin_plan on xz(2.388) { s = circle(d: 2.38, center: [10.75, 12]) }
+  pin = extrude(pin_plan, 60.973)
+  tip = chamfer(edges(pin.end, pin.sides), 0.4)
+  // Pull ring
+  sketch ring_plan on yz(9.55) { s = circle(d: 22, center: [-72.361, 12]) - circle(d: 17.6, center: [-72.361, 12]) }
+  ring = extrude(ring_plan, 2.4)
+  // Red flag hanging aft, outside the airframe
+  sketch flag_plan on xz(72.061) { s = rect(25, 100, center: [10.75, -47], corner: 2) }
+  flag = extrude(flag_plan, 0.6)
+  color flag.start "#d0202a"
+  color flag.end "#d0202a"
+  color flag.sides "#d0202a"
+  sketch words_plan on xz(72.661) { s = move(turn(text("REMOVE BEFORE FLIGHT", height: 6.5, font: bold, at: [0, 0], align: center), 90 deg), by: [10.75, -47]) }
+  words = extrude(words_plan, 0.15)
+  color words.end "#ffffff"
+  color words.sides "#ffffff"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

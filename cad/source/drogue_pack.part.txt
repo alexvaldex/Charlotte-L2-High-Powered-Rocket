@@ -1,0 +1,13 @@
+partdown 2
+part "Drogue 18 in chute in Nomex blanket" {
+material "Nylon fabric" (density: 0.0006 g/mm3)
+  color "#d9b65a"
+  made by sew
+  mass 90 g
+  designation "18 in 8-gore drogue (his own) in a 9 in Nomex blanket"
+  // rough: burrito-wrapped
+  sketch pack_plan on xy(-552) { s = circle(d: 86, center: [0, 0]) }
+  pack = extrude(pack_plan, 130)
+  soft = fillet(edges(pack.start) + edges(pack.end), 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

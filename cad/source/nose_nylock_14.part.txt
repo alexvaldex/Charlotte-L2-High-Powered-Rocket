@@ -1,0 +1,15 @@
+partdown 2
+part "Nylock nut 1/4-20" {
+  material "1018 steel"
+  color "#a9aeb4"
+  bought
+  designation "1/4-20 nylon-insert lock nut"
+  sketch hex_plan on xy { s = ngon(6, across: 11.11) - circle(d: 6.5) }
+  hex = extrude(hex_plan, 5.717)
+  edge_bevel = chamfer(edges(hex.start, hex.sides) + edges(hex.end, hex.sides), 0.444)
+  // Nylon insert collar
+  sketch collar_plan on xy(5.717) { s = circle(d: 10.221) - circle(d: 6.5) }
+  collar = extrude(collar_plan, 2.223)
+  color collar.end "#2d5fb3"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

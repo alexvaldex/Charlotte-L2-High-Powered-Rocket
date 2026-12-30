@@ -1,0 +1,33 @@
+partdown 2
+part "B.1 carrier board, perfboard" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#c79a5b"
+  made by saw then drill
+  designation "Perfboard 70 x 110 mm, cut to 64 x 110"
+  sketch board_plan on xz(-9.537) { s = rect(64, 110, center: [0, 77], corner: 2) }
+  board = extrude(board_plan, 1.6)
+  mounts = hole(board.back, at: [[-28.5, 9.537, 25.5], [28.5, 9.537, 25.5], [-28.5, 9.537, 128.5], [28.5, 9.537, 128.5]], d: 3.2)
+  // Female headers for the Heltec, L76K and BMP280
+  sketch hdr0_plan on xy(33) { s = rect(2.54, 8.8, center: [-25.43, 13.637]) }
+  hdr0 = extrude(hdr0_plan, 47.7)
+  color hdr0.sides "#141414"
+  color hdr0.end "#141414"
+  sketch hdr1_plan on xy(33) { s = rect(2.54, 8.8, center: [-2.57, 13.637]) }
+  hdr1 = extrude(hdr1_plan, 47.7)
+  color hdr1.sides "#141414"
+  color hdr1.end "#141414"
+  sketch hdr_gps_plan on xy(31) { s = rect(15.2, 8.8, center: [17, 13.637]) }
+  hdr_gps = extrude(hdr_gps_plan, 2.6)
+  color hdr_gps.sides "#141414"
+  color hdr_gps.end "#141414"
+  sketch hdr_baro_plan on xy(70.5) { s = rect(17.8, 8.8, center: [17, 13.637]) }
+  hdr_baro = extrude(hdr_baro_plan, 2.6)
+  color hdr_baro.sides "#141414"
+  color hdr_baro.end "#141414"
+  // Right-angle SMA for the 915 MHz antenna, fed by the Heltec IPEX pigtail
+  sketch sma_plan on xy(124) { s = rect(7, 7.3, center: [-14, 12.887]) }
+  sma = extrude(sma_plan, 8)
+  color sma.sides "#d8b04c"
+  color sma.end "#d8b04c"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

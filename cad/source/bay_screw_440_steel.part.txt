@@ -1,0 +1,15 @@
+partdown 2
+part "Screw 4-40 x 1/2 pan" {
+  material "1018 steel"
+  color "#a9aeb4"
+  bought
+  designation "4-40 x 1/2 in pan head machine screw"
+  sketch shank_plan on xy(-12.7) { s = circle(d: 2.79) }
+  shank = extrude(shank_plan, 12.7)
+  sketch head_plan on xy { s = circle(d: 5.5) }
+  head = extrude(head_plan, 2.2)
+  dome = fillet(edges(head.end, head.sides), 0.99)
+  sketch slot_plan on head.end { s = rect(4.95, 0.88) }
+  slot = cut(slot_plan, depth: 1.1)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

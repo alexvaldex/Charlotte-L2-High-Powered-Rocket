@@ -1,0 +1,24 @@
+partdown 2
+part "Fin, black G10 1/8 in, through the wall" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#1d1d1f"
+  made by saw then grind then drill
+  or made by cnc_router
+  or made by waterjet
+  designation "1/8 in black G10 fin: 200 mm root, 100 mm tip, 80 mm span"
+  // why: shape from his OpenRocket fin set: root 20 cm, tip 10 cm, span 8 cm, leading edge swept 10 cm, square trailing edge
+  param root: length = 200 "Root chord"
+  param tip: length = 100 "Tip chord"
+  param span: length = 80 "Exposed span"
+  param sweep: length = 100 "Leading edge sweep"
+  param t: length = 3.175 "Thickness"
+  let r_body = 58.4
+  let r_tab = 28.7
+  let z_te = -1054.1
+  // The tab runs the full root, through the slot, down to the motor tube
+  sketch fin_plan on xz { s = polygon([[r_tab, z_te], [r_body + span, z_te], [r_body + span, z_te + tip], [r_body, z_te + root], [r_tab, z_te + root]]) }
+  fin = extrude(fin_plan, t, both: true)
+  // Round the leading edge a little; a full airfoil is optional for this speed
+  le_round = fillet(edges(fin.side(s.edge[2]), fin.start + fin.end), 1)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

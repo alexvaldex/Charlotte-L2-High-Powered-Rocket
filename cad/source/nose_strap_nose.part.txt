@@ -1,0 +1,11 @@
+partdown 2
+part "Hook-and-loop strap 12 mm" {
+  material "PA12"
+  color "#202022"
+  bought
+  designation "Hook-and-loop strap 12 x 200 mm"
+  // One strap through two sled slots holds the B.2 pack on one face and the C pack on the other
+  sketch loop_plan on xy(-53) { s = rect(40.6, 18.325, center: [0, -1.625], corner: 1.5) - rect(37.8, 15.925, center: [0, -1.625], corner: 0.6) }
+  loop = extrude(loop_plan, 12)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

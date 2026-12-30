@@ -1,0 +1,34 @@
+partdown 2
+part "Booster airframe (drogue bay and fin can), 42 in" {
+  material "Fiberglass/epoxy" (density: 0.0019 g/mm3, modulus: 17000 MPa, yield: 150 MPa, ultimate: 200 MPa)
+  color "#e4e1cf"
+  made by layup then saw then drill as "Wet layup on the 4.5 in PVC mandrel"
+  or made by layup as "Bought filament-wound fiberglass airframe"
+  designation "4.5 in ID fiberglass airframe, 42 in"
+  // rough: wall 1.25 mm from 3 plies of 10 oz glass on the 4.500 in mandrel; measure your layup
+  sketch wall_plan on xy(-1079.5) { s = circle(d: 116.8) - circle(d: 114.3) }
+  wall = extrude(wall_plan, 1066.8)
+  // #2-56 nylon shear pins into the av bay coupler; they shear at drogue deploy
+  frame drogue_pin_hole0_at = place(origin: [0, 58.4, -50.8], z: [0, 1, 0], x: [0, 0, 1])
+  drogue_pin_hole0 = hole(drogue_pin_hole0_at, at: [0, 0], d: 2.26, depth: 4)
+  frame drogue_pin_hole1_at = place(origin: [-50.576, -29.2, -50.8], z: [-0.866, -0.5, 0], x: [0, 0, 1])
+  drogue_pin_hole1 = hole(drogue_pin_hole1_at, at: [0, 0], d: 2.26, depth: 4)
+  frame drogue_pin_hole2_at = place(origin: [50.576, -29.2, -50.8], z: [0.866, -0.5, 0], x: [0, 0, 1])
+  drogue_pin_hole2 = hole(drogue_pin_hole2_at, at: [0, 0], d: 2.26, depth: 4)
+  // Through-the-wall fin slots, 1/8 in G10 plus glue clearance
+  frame slot0_at = place(origin: [0, 58.4, -954.1], z: [0, 1, 0], x: [0, 0, 1])
+  sketch slot0_plan on slot0_at { s = rect(200, 3.4) }
+  slot0 = cut(slot0_plan, depth: 4)
+  frame slot1_at = place(origin: [-50.576, -29.2, -954.1], z: [-0.866, -0.5, 0], x: [0, 0, 1])
+  sketch slot1_plan on slot1_at { s = rect(200, 3.4) }
+  slot1 = cut(slot1_plan, depth: 4)
+  frame slot2_at = place(origin: [50.576, -29.2, -954.1], z: [0.866, -0.5, 0], x: [0, 0, 1])
+  sketch slot2_plan on slot2_at { s = rect(200, 3.4) }
+  slot2 = cut(slot2_plan, depth: 4)
+  // #10 holes for the two 1515 rail buttons, on the -Y line between the lower fins
+  frame rb_hole0_at = place(origin: [0, -58.4, -300], z: [0, -1, 0], x: [0, 0, 1])
+  rb_hole0 = hole(rb_hole0_at, at: [0, 0], d: 4.9, depth: 4)
+  frame rb_hole1_at = place(origin: [0, -58.4, -1040], z: [0, -1, 0], x: [0, 0, 1])
+  rb_hole1 = hole(rb_hole1_at, at: [0, 0], d: 4.9, depth: 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

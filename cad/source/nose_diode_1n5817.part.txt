@@ -1,0 +1,21 @@
+partdown 2
+part "1N5817 Schottky diode" {
+  material "Epoxy" (density: 0.0018 g/mm3)
+  color "#111111"
+  bought
+  designation "1N5817 Schottky diode, DO-41"
+  sketch body_plan on yz(-2.6) { s = circle(d: 2.7, center: [-1.35, 0]) }
+  body = extrude(body_plan, 5.2)
+  color body.sides "#111111"
+  sketch band_plan on xy(-1.36) { s = rect(0.6, 2.71, center: [1.9, -1.355]) }
+  band = extrude(band_plan, 2.72)
+  color band.start "#d8d8d8"
+  color band.end "#d8d8d8"
+  color band.sides "#d8d8d8"
+  // Leads bent down into the perfboard, 7.62 mm apart
+  leads = tube(along: [[-2.6, -1.35, 0], [-3.81, -1.35, 0], [-3.81, -0.05, 0]], d: 0.8, bend: 0.8)
+  leads2 = tube(along: [[2.6, -1.35, 0], [3.81, -1.35, 0], [3.81, -0.05, 0]], d: 0.8, bend: 0.8)
+  color leads.sides "#c3c7cc"
+  color leads2.sides "#c3c7cc"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

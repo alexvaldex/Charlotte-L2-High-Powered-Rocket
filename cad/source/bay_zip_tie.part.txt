@@ -1,0 +1,14 @@
+partdown 2
+part "Zip tie 3.6 mm" {
+  material "PA12"
+  color "#151515"
+  bought
+  designation "Nylon zip tie 3.6 x 150 mm"
+  // Loop around the 9 V pack and through two sled slots; local Z = 0 is the tie centre line
+  sketch loop_plan on xy(-1.8) { s = rect(34.3, 22.725, center: [0, -8.725], corner: 1.2) - rect(32.3, 20.725, center: [0, -8.725], corner: 0.6) }
+  loop = extrude(loop_plan, 3.6)
+  // Locking head on face B side
+  sketch head_plan on xy(-3.2) { s = rect(7, 4.45, center: [0, 4.763]) }
+  head = extrude(head_plan, 6.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

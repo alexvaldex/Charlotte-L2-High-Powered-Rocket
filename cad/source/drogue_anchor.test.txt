@@ -1,0 +1,74 @@
+{
+ "title": "Drogue anchor ring",
+ "format": "3.145",
+ "target": 2,
+ "body": "ring_fwd",
+ "inputs": [
+  "450 lbf as force",
+  "ring_fwd.zsize",
+  "ubolt.xsize",
+  "ubolt.ymin"
+ ],
+ "partMaterial": "G10",
+ "madeFor": {
+  "loads": "source=dl2cdc1011614825;axis=z;parts=1gnw9,3,0 1ik1t,1,0 1tf0h,1,0 1yed1,2,0 20u3d,1,0 2a5ia,2,0 2exv5,1,0 2tr8x,1,0 367l6,1,0 3qh8w,2,0 3zu65,2,0 51ias,2,0 52rcu,1,0 5bc5d,6,0 5np6e,6,0 68yfu,1,1 79q1i,1,0 81aw0,1,0 83g8e,1,0 8enfu,4,0 8godt,1,0 8in56,1,0 8p4q1,1,0 8q9mw,2,0 8yxli,4,0 a13p4,1,0 a1fp3,1,0 adweh,2,0 afyl4,1,0 agpyk,2,0 arji4,1,0 aryd8,2,0 awo4j,1,0 blpmc,8,0 bmy4w,2,0 bufpc,4,0 c8wmq,1,0 cc7c9,4,0 chbh1,1,0 cl3d9,4,0 cu30d,4,0 cz04a,1,0 d7jv6,8,0 d7uec,1,0 dm3iw,2,0 dtscs,2,0 e47vh,1,0 f41l0,1,0 fh8fs,1,0 fmahl,12,0 gbb3p,1,1 gincs,2,0 h9wyr,1,0 hrtm8,1,0 huttk,1,1 hy13q,3,0 i2pee,1,0 i9vtq,2,0 ic1zc,8,0 ittxc,4,0 jgz1l,1,0 jn2su,1,0 k1cgf,6,0 ka65o,4,0 kc7cs,1,0 kq211,4,0 kv1gb,1,0 kwccg,2,0 mhwnp,1,0 mjnwb,2,0 myeue,1,0 n7bab,2,0 nayp3,2,0 nr8f2,12,0 o2c92,2,0 obrvu,4,0 oc1m0,1,0 p0zhh,4,0 p5ka0,1,0 pgrgj,1,0 pl34p,2,0 puvtc,1,0 qcz5c,1,0 qrczp,2,0 qzasd,1,0 r6iwy,1,0 r7jsq,2,0 rpbox,1,0 rrzx6,1,0 ry2cu,2,2 s3ffp,1,0 sd7oj,1,0 t5nwy,12,0 t854f,1,0 u1km3,1,1 u5grg,1,0 um1s9,8,0 utbzc,1,0 uv2m1,1,0 v9sp5,4,0 w344f,4,0 w9fjz,1,0 wemyc,1,0 wf9an,16,0 wjv2x,12,0 wkdyi,1,0 wqrlz,8,0 xtdbp,2,0 zp4uh,1,0;68yfu:contact=-57.1,57.2,-17,17 -57.1,57.1,38,46 -643.7,-637.3,-643.7,-637.3;gbb3p:contact=-57.1,57.2,-57.1,57.2 -57.1,57.1,-57.1,57.1 -643.7,-637.3,-643.7,-637.3;huttk:contact=-57.1,57.2,-28.6,28.7 -57.1,57.1,-28.7,28.7 -643.7,-637.3,-643.7,-637.3;ry2cu:contact=-57.1,57.2,-20.3,5.7,-5.7,20.3 -57.1,57.1,35.7,35.7,48.3,48.3 -643.7,-637.3,-643.7,-643.7,-643.6,-643.6;u1km3:contact=-57.1,57.2,-23,23 -57.1,57.1,35,49 -643.7,-637.3,-637.3,-637.3;gbb3p:material=Fiberglass/epoxy;huttk:material=Fiberglass/epoxy;450 lbf as force=2001.7;ring_fwd.zsize=6.35;ubolt.xsize=33.94;ubolt.ymin=38.03;#=ujwhh1",
+  "touches": "0=1;0:gbb3p=1;1=1;1:gbb3p=1;1:huttk=1;2=1;2:gbb3p=1;2:ry2cu=1;3=1;3:gbb3p=1;3:ry2cu=1;4=1;4:gbb3p=1;4:ry2cu=1;5=1;5:gbb3p=1;5:ry2cu=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=2338994361;yield=200",
+  "answer": "source=dl2cdc1011614825;axis=z;solid=388553718;strength=2752401517;up=[0,0,1];asked=2832216830;seconds=4",
+  "edges": "te9hy=x -13~-13 -57.15~57.15 middle min0:-17.15 max0:-8.85,y 47.5~47.5 -57.15~57.15 near max0:46.15 max:57.15,z -643.65~-643.65 -643.65~-643.65 near min:-643.65 min:-643.65|ubolt_holes hole [0,0,-1] from [-17.15,37.85,-643.65] to [-8.85,46.15,-637.3] 0t7z-m3x4-240-y4h3-@6b9n;aln4g2=x -13~-13 -57.15~57.15 middle min0:-17.15 max0:-8.85,y 36.5~36.5 -57.15~57.15 near min0:37.85 max1:28.7,z -643.65~-643.65 -643.65~-643.65 near min:-643.65 min:-643.65|ubolt_holes hole [0,0,-1] from [-17.15,37.85,-643.65] to [-8.85,46.15,-637.3] 0t7z-m3x4-240-y4h3-@6b9n|ring hole [0,0,1] from [-28.7,-28.7,-643.65] to [28.7,28.7,-637.3] 0t7z-lpm3-35-@8gmj;vepnrb=x 13~13 -57.15~57.15 middle max0:17.15 min0:8.85,y 47.5~47.5 -57.15~57.15 near max0:46.15 max:57.15,z -643.65~-643.65 -643.65~-643.65 near min:-643.65 min:-643.65|ubolt_holes hole [0,0,-1] from [8.85,37.85,-643.65] to [17.15,46.15,-637.3] 0t7z-s0yb-240-0a6s-@vmec;1u0ugfb=x 13~13 -57.15~57.15 middle max0:17.15 min0:8.85,y 36.5~36.5 -57.15~57.15 near min0:37.85 max1:28.7,z -643.65~-643.65 -643.65~-643.65 near min:-643.65 min:-643.65|ubolt_holes hole [0,0,-1] from [8.85,37.85,-643.65] to [17.15,46.15,-637.3] 0t7z-s0yb-240-0a6s-@vmec|ring hole [0,0,1] from [-28.7,-28.7,-643.65] to [28.7,28.7,-637.3] 0t7z-lpm3-35-@8gmj"
+ },
+ "partBox": [
+  [-57.15,-57.15,-643.65],
+  [57.15,57.15,-637.3]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Epoxy to airframe",
+   "faces": [
+    "ring convex [0,0,1] from [-57.15,-57.15,-643.65] to [57.15,57.15,-637.3] 0t7z-lpm3-17-@ulqy"
+   ]
+  },
+  {
+   "name": "Epoxy to motor tube",
+   "faces": [
+    "ring hole [0,0,1] from [-28.7,-28.7,-643.65] to [28.7,28.7,-637.3] 0t7z-lpm3-35-@8gmj"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Nut A outer",
+   "faces": [
+    "ring flat [0,0,-1] from [-57.15,-57.15,-643.65] to [57.15,57.15,-643.65] 0t7z-lpm3-58-@zaz9"
+   ],
+   "spot": [-13,47.5,-643.65],
+   "newtons": [0,0,500.424932]
+  },
+  {
+   "name": "Nut A inner",
+   "faces": [
+    "ring flat [0,0,-1] from [-57.15,-57.15,-643.65] to [57.15,57.15,-643.65] 0t7z-lpm3-58-@zaz9"
+   ],
+   "spot": [-13,36.5,-643.65],
+   "newtons": [0,0,500.424932]
+  },
+  {
+   "name": "Nut B outer",
+   "faces": [
+    "ring flat [0,0,-1] from [-57.15,-57.15,-643.65] to [57.15,57.15,-643.65] 0t7z-lpm3-58-@zaz9"
+   ],
+   "spot": [13,47.5,-643.65],
+   "newtons": [0,0,500.424932]
+  },
+  {
+   "name": "Nut B inner",
+   "faces": [
+    "ring flat [0,0,-1] from [-57.15,-57.15,-643.65] to [57.15,57.15,-643.65] 0t7z-lpm3-58-@zaz9"
+   ],
+   "spot": [13,36.5,-643.65],
+   "newtons": [0,0,500.424932]
+  }
+ ]
+}

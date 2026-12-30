@@ -1,0 +1,11 @@
+partdown 2
+part "Aft centering ring" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#cfc9a0"
+  made by saw then drill
+  or made by laser
+  designation "1/4 in G10 centering ring, 4.5 in OD x 2.26 in ID"
+  sketch ring_plan on xy(-1079.5) { s = circle(d: 114.3) - circle(d: 57.4) }
+  ring = extrude(ring_plan, 6.35)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

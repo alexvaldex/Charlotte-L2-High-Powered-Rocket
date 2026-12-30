@@ -1,0 +1,32 @@
+partdown 2
+part "C Adafruit H3LIS331 accelerometer" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#1b1b1f"
+  bought
+  mass 1.5 g
+  designation "Adafruit H3LIS331 400 g accelerometer (4627)"
+  // rough: Adafruit 1.0 x 0.7 in outline, two 2.5 mm holes, STEMMA QT sockets at each end
+  sketch pcb_plan on xz(0) { s = rect(25.4, 17.8, center: [0, 0], corner: 2.5) }
+  pcb = extrude(pcb_plan, 1.6)
+  mounts = hole(pcb.front, at: [[-10.16, 6.35], [10.16, 6.35]], d: 2.5)
+  sketch pins_plan on xy(-8.89) { s = rect(22.86, 2.5, center: [0, 1.25]) }
+  pins = extrude(pins_plan, 2.54)
+  color pins.start "#141414"
+  color pins.end "#141414"
+  color pins.sides "#141414"
+  sketch chip_plan on xy(-1.5) { s = rect(3, 1, center: [0, -2.1]) }
+  chip = extrude(chip_plan, 3)
+  color chip.start "#202124"
+  color chip.sides "#202124"
+  sketch qt0_plan on xy(-3) { s = rect(4.4, 2.9, center: [-10.5, -3.05]) }
+  qt0 = extrude(qt0_plan, 6)
+  color qt0.start "#f1efe8"
+  color qt0.end "#f1efe8"
+  color qt0.sides "#f1efe8"
+  sketch qt1_plan on xy(-3) { s = rect(4.4, 2.9, center: [10.5, -3.05]) }
+  qt1 = extrude(qt1_plan, 6)
+  color qt1.start "#f1efe8"
+  color qt1.end "#f1efe8"
+  color qt1.sides "#f1efe8"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

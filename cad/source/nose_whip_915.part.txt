@@ -1,0 +1,15 @@
+partdown 2
+part "915 MHz whip" {
+  material "PA12"
+  color "#151515"
+  bought
+  mass 4 g
+  designation "915 MHz 2 dBi SMA stub antenna"
+  sketch base_plan on xy(0) { s = circle(d: 8, center: [0, 0]) }
+  base = extrude(base_plan, 9)
+  color base.sides "#d8b04c"
+  sketch whip_plan on xy(9) { s = circle(d: 6.5, center: [0, 0]) }
+  whip = extrude(whip_plan, 41)
+  tip = fillet(edges(whip.end, whip.sides), 2.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Standoff M2 nylon, 11 mm M-F" {
+  material "PA12"
+  color "#ecebe4"
+  bought
+  designation "M2 nylon hex standoff, male-female, 11 mm"
+  sketch hex_plan on xy { s = ngon(6, across: 3.5) }
+  hex = extrude(hex_plan, 11)
+  bore = hole(hex.end, at: [0, 0], d: 2.05, depth: 6)
+  sketch stud_plan on xy(-3.2) { s = circle(d: 2.0) }
+  stud = extrude(stud_plan, 3.2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

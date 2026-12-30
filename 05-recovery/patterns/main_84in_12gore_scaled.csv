@@ -1,0 +1,14 @@
+# Main 84 in, 12 gores, 16.8 in vent. CHR-R-001 Table 1 scaled by 1.4. Not on a released drawing yet.
+# station, S along gore centerline from vent edge (in), finished gore width (in). No seam or hem allowance.
+station,S_in,width_in
+0,0.00,4.40
+1,5.75,7.29
+2,11.51,10.07
+3,17.25,12.64
+4,23.00,14.98
+5,28.76,17.04
+6,34.51,18.77
+7,40.26,20.16
+8,46.02,21.17
+9,51.76,21.78
+10,57.51,21.99

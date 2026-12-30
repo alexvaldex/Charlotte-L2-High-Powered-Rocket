@@ -1,0 +1,11 @@
+partdown 2
+part "End stop, C pack" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then grind
+  designation "G10 offcut 29 x 4 x 3 mm"
+  // why: end stop epoxied to the sled so the pack cannot slide along the rocket axis (safety review)
+  sketch block_plan on xy(0) { s = rect(29, 4, center: [0, -2], corner: 0.5) }
+  block = extrude(block_plan, 3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

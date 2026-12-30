@@ -1,0 +1,20 @@
+partdown 2
+part "Switch band, 1 in" {
+  material "Fiberglass/epoxy" (density: 0.0019 g/mm3, modulus: 17000 MPa, yield: 150 MPa, ultimate: 200 MPa)
+  color "#2b2b2b"
+  made by layup then saw then drill
+  designation "Airframe-OD switch band, 1 in wide"
+  // Band is bonded to the coupler middle; it sits flush with the airframe between the two halves
+  sketch band_plan on xy(-12.7) { s = circle(d: 116.8) - circle(d: 114.05) }
+  band = extrude(band_plan, 25.4)
+  // 5/32 in holes: pull pins at 90 and 270 deg, 7 mm toward face A; static ports at 0 and 180 deg
+  frame hole0_at = place(origin: [58.4, -7, 0], z: [1, 0, 0], x: [0, 0, 1])
+  hole0 = hole(hole0_at, at: [0, 0], d: 3.97, depth: 2.5)
+  frame hole1_at = place(origin: [-58.4, -7, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  hole1 = hole(hole1_at, at: [0, 0], d: 3.97, depth: 2.5)
+  frame hole2_at = place(origin: [0, 58.4, 0], z: [0, 1, 0], x: [0, 0, 1])
+  hole2 = hole(hole2_at, at: [0, 0], d: 3.97, depth: 2.5)
+  frame hole3_at = place(origin: [0, -58.4, 0], z: [0, -1, 0], x: [0, 0, 1])
+  hole3 = hole(hole3_at, at: [0, 0], d: 3.97, depth: 2.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

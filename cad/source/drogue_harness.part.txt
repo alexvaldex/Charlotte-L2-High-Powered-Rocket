@@ -1,0 +1,13 @@
+partdown 2
+part "Drogue harness, tubular nylon, folded" {
+material "Nylon fabric" (density: 0.0006 g/mm3)
+  color "#1f3f8f"
+  made by sew
+  mass 260 g
+  designation "1/2 in tubular nylon drogue harness, about 26 ft"
+  // rough: z-folded; the cord to each quick link is left out
+  sketch pack_plan on xy(-402) { s = circle(d: 72, center: [0, 0]) }
+  pack = extrude(pack_plan, 110)
+  soft = fillet(edges(pack.start) + edges(pack.end), 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

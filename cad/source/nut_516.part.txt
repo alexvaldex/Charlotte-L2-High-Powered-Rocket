@@ -1,0 +1,10 @@
+partdown 2
+part "5/16-18 nylock nut" {
+  material "Zinc-plated steel" (density: 0.00785 g/mm3)
+  color "#b8bcc0"
+  bought
+  designation "5/16-18 nylock nut and washer"
+  sketch nut_plan on xy(-7.5) { s = ngon(6, across: 12.7) - circle(d: 7.94) }
+  nut = extrude(nut_plan, 7.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

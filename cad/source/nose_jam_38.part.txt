@@ -1,0 +1,11 @@
+partdown 2
+part "Jam nut 3/8-16" {
+  material "1018 steel"
+  color "#a9aeb4"
+  bought
+  designation "3/8-16 hex jam nut, zinc"
+  sketch hex_plan on xy { s = ngon(6, across: 14.29) - circle(d: 9.7) }
+  hex = extrude(hex_plan, 5.56)
+  edge_bevel = chamfer(edges(hex.start, hex.sides) + edges(hex.end, hex.sides), 0.572)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

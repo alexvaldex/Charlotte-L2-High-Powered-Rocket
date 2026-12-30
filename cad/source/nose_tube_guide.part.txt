@@ -1,0 +1,11 @@
+partdown 2
+part "Brass tube guide 7/16 in" {
+  material "360 brass"
+  color "#d2ae57"
+  made by saw then grind
+  designation "K&S 7/16 in OD brass tube, 50 mm piece"
+  // Epoxied to the sled edge; the rod slides through it
+  sketch tube_plan on xy { s = circle(d: 11.11) - circle(d: 10.39) }
+  guide = extrude(tube_plan, 50)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

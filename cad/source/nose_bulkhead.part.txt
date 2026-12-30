@@ -1,0 +1,20 @@
+partdown 2
+part "Nose bulkhead, 1/4 in G10 cap with 1/8 in pilot" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then drill as "Hole saw and drill press"
+  or made by cnc_router
+  or made by waterjet
+  designation "G10 discs: 1/4 in x 4.49 in cap, 1/8 in x 4.31 in pilot, epoxied"
+  // Cap seats on the shoulder's aft end; the pilot disc centres it in the shoulder
+  sketch cap_plan on xy(-107.95) { s = circle(d: 114.05) }
+  cap = extrude(cap_plan, 6.35)
+  sketch pilot_plan on xy(-101.6) { s = circle(d: 109.6) }
+  pilot = extrude(pilot_plan, 3.175)
+  pilot_lead = chamfer(edges(pilot.end, pilot.sides), 0.8)
+  // Rod holes and the eyebolt hole; no wire passes, so ejection gas has no way in
+  rod_holes = hole(pilot.end, at: [[28, 0], [-28, 0]], d: 9.9)
+  eyebolt_hole = hole(pilot.end, at: [0, 0], d: 6.6)
+  rim = chamfer(edges(cap.start, cap.sides), 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

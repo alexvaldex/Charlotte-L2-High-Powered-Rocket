@@ -1,0 +1,13 @@
+partdown 2
+part "Pin guide block, G10" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then drill
+  designation "G10 offcut 6 x 10 x 8 mm"
+  // Epoxied to face A at the sled edge; keeps the pin square to the switch lever
+  sketch block_plan on xy(-5) { s = rect(6, 8, center: [31.5, -5.588]) }
+  block = extrude(block_plan, 10)
+  sketch way_plan on yz(28) { s = circle(d: 2.8, center: [-7, 0]) }
+  pin_way = cut(way_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

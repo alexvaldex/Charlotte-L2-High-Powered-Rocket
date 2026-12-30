@@ -1,0 +1,12 @@
+partdown 2
+part "Standoff 4-40 nylon, 1/4 in M-F" {
+  material "PA12"
+  color "#ecebe4"
+  bought
+  designation "4-40 nylon hex standoff, male-female, 1/4 in"
+  sketch hex_plan on xy { s = ngon(6, across: 4.76) - circle(d: 2.6) }
+  hex = extrude(hex_plan, 6.35)
+  sketch stud_plan on xy(-5.4) { s = circle(d: 2.79) }
+  stud = extrude(stud_plan, 5.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

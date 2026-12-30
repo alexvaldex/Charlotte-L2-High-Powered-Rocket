@@ -1,0 +1,868 @@
+{
+ "title": "Build it",
+ "about": "Lay up, cut, glue and pack the rocket",
+ "show": "build",
+ "format": "3.145",
+ "tools": [
+  "Jigsaw with a carbide-grit blade",
+  "Rotary tool with reinforced cutoff wheels",
+  "Drill with #50, #25, 3/16 in and 21/64 in bits",
+  "2-1/4 in hole saw",
+  "#2-56 and #10-24 taps with a tap handle",
+  "Compass and fine marker",
+  "Sanding blocks, 80 and 220 grit",
+  "P100 respirator, nitrile gloves, safety glasses",
+  "Wrenches for 5/16 in nuts",
+  "Shop vacuum"
+ ],
+ "buy": [
+  {
+   "name": "1/8 in black G10 sheet, 12 x 24 in",
+   "size": [
+    "24 in",
+    "12 in",
+    "0.125 in"
+   ],
+   "color": "#1d1d1f",
+   "holdable": [
+    "4 in",
+    "1 in"
+   ],
+   "pieces": [
+    "fin.part"
+   ]
+  },
+  {
+   "name": "1/4 in G10 sheet, 12 x 12 in",
+   "size": [
+    "12 in",
+    "12 in",
+    "0.25 in"
+   ],
+   "color": "#cfc9a0",
+   "holdable": [
+    "4 in",
+    "1 in"
+   ],
+   "pieces": [
+    "ring_aft.part",
+    "ring_mid.part",
+    "ring_fwd.part"
+   ]
+  },
+  {
+   "name": "3/8 in G10 offcut, about 3 x 3 in",
+   "size": [
+    "3 in",
+    "3 in",
+    "0.375 in"
+   ],
+   "color": "#cfc9a0",
+   "holdable": [
+    "1 in",
+    "1 in"
+   ],
+   "pieces": [
+    "rb_block.part"
+   ]
+  },
+  {
+   "name": "10 oz E-glass and laminating epoxy",
+   "note": "Already ordered from US Composites. 6 yd covers both tubes."
+  },
+  {
+   "name": "Epoxy thickeners: colloidal silica and milled glass fiber",
+   "note": "For the fin tab glue joints and fillets"
+  },
+  {
+   "name": "High-temperature epoxy (JB Weld or similar)",
+   "note": "For the motor retainer only"
+  },
+  {
+   "name": "Painter's tape, mixing cups, craft sticks, a 3 ft dowel",
+   "note": "The dowel pushes glue and blocks deep into the tubes"
+  },
+  {
+   "name": "Foam board or cardboard for a fin guide",
+   "note": "One sheet, about 20 x 20 in"
+  }
+ ],
+ "before": [
+  {
+   "title": "Build the bay and nose first",
+   "note": "Finish the Charlotte avionics bay and Charlotte nose avionics from their own Build it tabs.\nThey go in here as finished units."
+  },
+  {
+   "title": "Gear up for glass dust",
+   "note": "Cut and sand G10 and fiberglass wet, or with a shop vac running.\nAlways wear a P100 respirator, gloves and glasses.\nWear gloves for all epoxy work."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "upper_tube.part",
+    "booster_tube.part"
+   ],
+   "inputs": [
+    "method = Wet layup on the 4 5 in PVC mandrel"
+   ],
+   "steps": [
+    {
+     "title": "Lay up both airframe tubes",
+     "note": "Follow your composite procedure on the 4.5 in PVC mandrel.\n3 plies of 10 oz glass, peel ply, full cure.\nMake each tube about 2 in longer than 42 in.",
+     "do": {
+      "tool": "roller",
+      "on": "all",
+      "does": "layup",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "Trim each tube to 42 in",
+     "note": "Wrap a strip of paper around the tube to draw a square cut line.\nCut on the line with the cutoff wheel.\nSand both ends flat and square.",
+     "do": [
+      {
+       "tool": "tape_measure",
+       "on": "ends",
+       "in": "sawhorses"
+      },
+      {
+       "tool": "cutoff_wheel",
+       "on": "ends",
+       "in": "sawhorses"
+      },
+      {
+       "tool": "sanding_block",
+       "on": "ends",
+       "in": "sawhorses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "booster_tube.part"
+   ],
+   "inputs": [
+    "method = Wet layup on the 4 5 in PVC mandrel"
+   ],
+   "steps": [
+    {
+     "title": "Mark the three fin slots",
+     "note": "Lay the tube in a door frame corner to draw each line along it.\nSpace the lines 120 degrees apart, with a paper wrap.\nEach slot: 200 mm (7-7/8 in) long, 1 in from the aft end, 0.13 in wide.",
+     "do": {
+      "tool": "ruler",
+      "on": "slot0 + slot1 + slot2",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "Cut and file the fin slots",
+     "note": "Plunge the cutoff wheel inside the lines.\nFile to the lines until a fin tab slides in with a little play.",
+     "do": [
+      {
+       "tool": "rotary_tool",
+       "on": "slot0 + slot1 + slot2",
+       "in": "sawhorses"
+      },
+      {
+       "tool": "file",
+       "on": "slot0 + slot1 + slot2",
+       "in": "sawhorses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ring_aft.part",
+    "ring_mid.part",
+    "ring_fwd.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Cut out the three rings",
+     "note": "Draw a 4.5 in circle for each with the compass.\nCut just outside the line with the jigsaw.\nSand to a snug slip fit inside your tube.",
+     "do": [
+      {
+       "tool": "compass",
+       "on": "outline"
+      },
+      {
+       "tool": "jigsaw",
+       "on": "outline",
+       "in": "clamps"
+      },
+      {
+       "tool": "sanding_block",
+       "on": "outline",
+       "in": "vise"
+      }
+     ]
+    },
+    {
+     "title": "Bore the motor tube holes",
+     "note": "Use the 2-1/4 in hole saw from the compass center.\nSand until the motor tube slides through snugly.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "through - outline",
+       "in": "clamps",
+       "using": "hole_saw"
+      },
+      {
+       "tool": "round_file",
+       "on": "through - outline",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ring_fwd.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Drill the U-bolt holes",
+     "note": "Hold the U-bolt's plate on the ring as a template, off the motor hole.\nDrill both holes 21/64 in.",
+     "do": {
+      "tool": "drill",
+      "on": "ubolt_holes",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fin.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Trace the three fins",
+     "note": "Print the fin template from Download, cut it out and trace it.\nRoot 200 mm, tip 100 mm, span 80 mm, plus the tab down to the motor tube.",
+     "do": {
+      "tool": "template",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Cut the fins out",
+     "note": "Clamp the sheet over the bench edge.\nCut just outside the lines with the jigsaw.\nSand all three together to the line, clamped as a stack.",
+     "do": [
+      {
+       "tool": "jigsaw",
+       "on": "outline",
+       "in": "clamps"
+      },
+      {
+       "tool": "sanding_block",
+       "on": "outline",
+       "in": "vise"
+      }
+     ]
+    },
+    {
+     "title": "Round the leading edges",
+     "note": "Round the swept edge and tip a little with the sanding block.\nScuff the tab with 80 grit so epoxy grips.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "le_round",
+      "in": "vise",
+      "does": "grind"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rb_block.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Cut the two button blocks",
+     "note": "Cut each 1 x 1-1/4 in with the hacksaw.\nSand to 11/32 in thick, and sand the outer face to the tube's inside curve.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "outline",
+       "in": "vise"
+      },
+      {
+       "tool": "sandpaper",
+       "on": "block.side(s.rim)",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main_pack.part"
+   ],
+   "inputs": [
+    "method = Sew"
+   ],
+   "steps": [
+    {
+     "title": "Sew the main and its blanket",
+     "note": "Make it from your recovery drawing set.",
+     "do": {
+      "tool": "sewing_machine",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drogue_pack.part"
+   ],
+   "inputs": [
+    "method = Sew"
+   ],
+   "steps": [
+    {
+     "title": "Sew the drogue and its blanket",
+     "note": "Make it from your recovery drawing set.",
+     "do": {
+      "tool": "sewing_machine",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "main_harness.part"
+   ],
+   "inputs": [
+    "method = Sew"
+   ],
+   "steps": [
+    {
+     "title": "Sew the main harness loops",
+     "note": "Make it from your recovery drawing set.",
+     "do": {
+      "tool": "sewing_machine",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drogue_harness.part"
+   ],
+   "inputs": [
+    "method = Sew"
+   ],
+   "steps": [
+    {
+     "title": "Sew the drogue harness loops",
+     "note": "Make it from your recovery drawing set.",
+     "do": {
+      "tool": "sewing_machine",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "nose_lead.part"
+   ],
+   "inputs": [
+    "method = Sew"
+   ],
+   "steps": [
+    {
+     "title": "Sew the nose lead loop",
+     "note": "Make it from your recovery drawing set.",
+     "do": {
+      "tool": "sewing_machine",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue in the forward button block",
+   "note": "Scuff the inside with 80 grit, on the line between two fin slots.\nCenter it 11-1/4 in from the forward end.\nPush it in on the dowel with thickened epoxy.",
+   "moves": [
+    {
+     "on": "booster",
+     "up": "+y"
+    },
+    {
+     "add": "rb_block0",
+     "on": "booster",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Bolt the U-bolt to the forward ring",
+   "note": "Plate on the forward face, nuts and washers on the aft face.\nTighten firm, then put a dab of epoxy on the nuts.",
+   "moves": [
+    {
+     "add": "ubolt_plate",
+     "on": "ring_fwd",
+     "from": "+z"
+    },
+    {
+     "add": "ubolt",
+     "on": "ubolt_plate",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "ubolt_nut0",
+      "ubolt_nut1"
+     ],
+     "on": "ubolt",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Glue the forward ring on",
+   "note": "Scuff the motor tube where the rings go.\nForward ring flush with the motor tube's forward end.\nFillet the joint on both faces.",
+   "moves": [
+    {
+     "add": "motor_tube",
+     "on": "ring_fwd",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the middle ring on",
+   "note": "Slide it on 8-1/8 in from the forward end.\nCheck a fin tab fits between it and the tube's aft end, 15 mm proud.",
+   "moves": [
+    {
+     "add": "ring_mid",
+     "on": "motor_tube",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Slide the mount into the booster",
+   "note": "Dry fit first and mark the tube where each ring sits.\nSpread epoxy inside at those marks with the dowel.\nAft ring will sit flush with the booster's aft end.",
+   "moves": [
+    {
+     "add": "ring_fwd",
+     "on": "booster",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the fins in",
+   "note": "Butter each tab and slot edge with thickened epoxy.\nSet the fins square with the foam board guide.\nFillet the tab roots inside, reaching in from the aft end.",
+   "moves": [
+    {
+     "add": "fin0",
+     "on": "motor_tube",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "fin1",
+     "on": "motor_tube",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "fin2",
+     "on": "motor_tube",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue in the aft button block",
+   "note": "Reach in from the aft end, between the two lower fins.\nCenter it 1-1/2 in from the aft end, on the button line.\nThickened epoxy, held with tape until it sets.",
+   "moves": [
+    {
+     "add": "rb_block1",
+     "on": "booster",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the aft ring on",
+   "note": "Flush with the booster's aft end.\nThe motor tube stands 15 mm proud of it, for the retainer.",
+   "moves": [
+    {
+     "add": "ring_aft",
+     "on": "motor_tube",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fillet the fins outside",
+   "note": "Tape 1/4 in off each joint on both sides.\nRun thickened epoxy and tool it to a 1/2 in cove with a spoon.\nPull the tape before it sets. One side of each fin per session.",
+   "moves": [
+    {
+     "add": [
+      "fillet0a",
+      "fillet0b"
+     ],
+     "on": "fin0",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": [
+      "fillet1a",
+      "fillet1b"
+     ],
+     "on": "fin1",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "fillet2a",
+      "fillet2b"
+     ],
+     "on": "fin2",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue on the motor retainer",
+   "note": "Sand the motor tube's proud end.\nUse high-temperature epoxy, not laminating epoxy.\nCheck the retainer's length against the 15 mm first.",
+   "moves": [
+    {
+     "add": "retainer_body",
+     "on": "motor_tube",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the rail buttons",
+   "note": "Drill #25 through the tube and each block.\nTap #10-24 with oil, backing out every turn.\nCheck both buttons line up with a straightedge.",
+   "do": [
+    {
+     "tool": "drill",
+     "on": "booster.rb_hole0 + booster.rb_hole1 + rb_block0.bore + rb_block1.bore"
+    },
+    {
+     "tool": "tap",
+     "on": "rb_block0.bore + rb_block1.bore"
+    }
+   ],
+   "moves": [
+    {
+     "add": [
+      "rail_button0",
+      "rail_button1"
+     ],
+     "on": "booster",
+     "from": "-y"
+    },
+    {
+     "add": "rb_screw0",
+     "on": "rail_button0",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "rb_screw1",
+     "on": "rail_button1",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Slide the bay into the upper tube",
+   "note": "Push the bay in from the upper tube's aft end, up to the band.\nMark a line across band and tube so it always goes back the same way.",
+   "moves": [
+    {
+     "add": "bay",
+     "on": "upper",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Pin the bay to the upper tube",
+   "note": "Drill three 3/16 in holes through tube and coupler together, 4 in above the band.\nPush in the nylon rivets.",
+   "do": {
+    "tool": "drill",
+    "on": "upper.rivet_hole0 + upper.rivet_hole1 + upper.rivet_hole2"
+   },
+   "moves": [
+    {
+     "add": "rivet0",
+     "on": "upper",
+     "from": [
+      0.866,
+      0.5,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "rivet1",
+     "on": "upper",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "rivet2",
+     "on": "upper",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Pack the drogue side",
+   "note": "Quick link on the U-bolt, then the drogue harness.\nZ-fold the harness, then the drogue in its blanket on top.\nQuick link the other end to the bay's aft eyebolt.",
+   "moves": [
+    {
+     "add": "qlink_ubolt",
+     "on": "ubolt",
+     "from": "+z"
+    },
+    {
+     "add": "drogue_harness",
+     "on": "qlink_ubolt",
+     "from": "+z"
+    },
+    {
+     "add": "drogue_pack",
+     "on": "drogue_harness",
+     "from": "+z"
+    },
+    {
+     "add": "qlink_bay_aft",
+     "on": "drogue_harness",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Join the booster to the bay",
+   "note": "Slide the booster over the bay's aft half, up to the band.\nDrill three #50 holes through both, 2 in below the band, and tap #2-56.\nOpen the booster's holes to 3/32 in and fit the shear pins.",
+   "do": {
+    "tool": "drill",
+    "on": "booster.drogue_pin_hole0 + booster.drogue_pin_hole1 + booster.drogue_pin_hole2"
+   },
+   "moves": [
+    {
+     "add": "upper",
+     "on": "booster",
+     "from": "+z"
+    },
+    {
+     "add": "drogue_pin0",
+     "on": "booster",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drogue_pin1",
+     "on": "booster",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drogue_pin2",
+     "on": "booster",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Pack the main side",
+   "note": "Quick link on the bay's forward eyebolt, then the main harness.\nZ-fold the harness, then the main in its Nomex blanket.\nQuick link the end to the nose eyebolt.",
+   "moves": [
+    {
+     "add": "qlink_bay_fwd",
+     "on": "bay",
+     "from": "+z"
+    },
+    {
+     "add": "main_harness",
+     "on": "qlink_bay_fwd",
+     "from": "+z"
+    },
+    {
+     "add": "main_pack",
+     "on": "main_harness",
+     "from": "+z"
+    },
+    {
+     "add": "nose_lead",
+     "on": "main_harness",
+     "from": "+z"
+    },
+    {
+     "add": "qlink_nose",
+     "on": "nose_lead",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the nose and its shear pins",
+   "note": "Push the nose shoulder fully in.\nLift the Remove Before Flight flags aside to reach the pin holes.\nDrill three #50 holes through tube and shoulder together, 1-1/2 in below the joint, and tap #2-56.\nOpen the tube's holes to 3/32 in and fit the pins.\nTurn the nose so the B.2 pull pin isn't on the rail button line, or it sits under the rail.",
+   "do": {
+    "tool": "drill",
+    "on": "upper.nose_pin_hole0 + upper.nose_pin_hole1 + upper.nose_pin_hole2"
+   },
+   "moves": [
+    {
+     "add": "nose_av",
+     "on": "upper",
+     "from": "+z"
+    },
+    {
+     "add": "nose_pin0",
+     "on": "upper",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "nose_pin1",
+     "on": "upper",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "nose_pin2",
+     "on": "upper",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Ground test with your mentor",
+   "note": "Ground-test both separations before the first flight.\nCharge sizes and the number of shear pins come from that test, not the drawing."
+  },
+  {
+   "title": "Load the motor at the field",
+   "note": "Only at the launch, with your mentor, per the motor's instructions.\nThe altimeters fire the charges: plug the motor's ejection, or set its delay from your sim.\nScrew the retainer cap on by hand.",
+   "moves": [
+    {
+     "add": "motor",
+     "on": "motor_tube",
+     "from": "-z"
+    },
+    {
+     "add": "retainer_cap",
+     "on": "retainer_body",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Check the balance point",
+   "note": "Balance the loaded rocket across a dowel.\nIt should balance about 59 in from the nose tip; the CP is about 66 in.\nRecheck stability in OpenRocket with your real weights.\nFly from a 10 ft or longer rail; 8 ft gives a marginal speed off the rail.",
+   "do": {
+    "tool": "tape_measure",
+    "on": "all",
+    "does": "nothing"
+   }
+  }
+ ],
+ "flexible": [
+  "qlink_ubolt",
+  "qlink_bay_aft",
+  "qlink_bay_fwd",
+  "qlink_nose",
+  "nose_av.c_pin",
+  "nose_av.b2_pin"
+ ]
+}

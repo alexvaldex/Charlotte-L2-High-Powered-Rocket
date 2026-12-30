@@ -1,0 +1,17 @@
+partdown 2
+part "B.2 carrier board, perfboard" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#c79a5b"
+  made by saw then drill
+  designation "Perfboard, cut to 40 x 80 mm"
+  sketch board_plan on xz(0) { s = rect(40, 80, center: [0, 0], corner: 2) }
+  board = extrude(board_plan, 1.6)
+  mounts = hole(board.front, at: [[-16.5, -36.5], [-16.5, 36.5], [16.5, -36.5], [16.5, 36.5]], d: 3.2)
+  // Right-angle SMA for the 915 MHz whip, fed by the Heltec IPEX pigtail
+  sketch sma_plan on xy(28) { s = rect(7, 9, center: [8, -6.1]) }
+  sma = extrude(sma_plan, 7)
+  color sma.start "#d8b04c"
+  color sma.end "#d8b04c"
+  color sma.sides "#d8b04c"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

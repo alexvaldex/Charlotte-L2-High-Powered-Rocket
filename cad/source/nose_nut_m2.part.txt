@@ -1,0 +1,11 @@
+partdown 2
+part "Hex nut M2" {
+  material "1018 steel"
+  color "#a9aeb4"
+  bought
+  designation "ISO 4032 M2 nut"
+  sketch hex_plan on xy { s = ngon(6, across: 4) - circle(d: 2.1) }
+  hex = extrude(hex_plan, 1.6)
+  edge_bevel = chamfer(edges(hex.start, hex.sides) + edges(hex.end, hex.sides), 0.16)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

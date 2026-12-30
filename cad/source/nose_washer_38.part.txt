@@ -1,0 +1,10 @@
+partdown 2
+part "Washer 3/8 SAE" {
+  material "1018 steel"
+  color "#b7bcc2"
+  bought
+  designation "3/8 SAE flat washer"
+  sketch ring_plan on xy { s = circle(d: 18.64) - circle(d: 10.31) }
+  ring = extrude(ring_plan, 1.65)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 2
+part "Coupler, 4.49 in OD x 15 in" {
+  material "Fiberglass/epoxy" (density: 0.0019 g/mm3, modulus: 17000 MPa, yield: 150 MPa, ultimate: 200 MPa)
+  color "#d9dcc6"
+  made by layup then saw then drill
+  designation "4.49 in OD fiberglass coupler, 15 in"
+  // Coupler fills the 4.5 in airframe ID; both airframe halves slide over it
+  param length: length = 381 "Coupler length"
+  sketch tube_plan on xy(-190.5) { s = circle(d: 114.05) - circle(d: 110.05) }
+  tube = extrude(tube_plan, length)
+  // Radial holes under the switch band: two pull-pin holes on the sides, two static ports front and back
+  frame port0_at = place(origin: [57.025, -7, 0], z: [1, 0, 0], x: [0, 0, 1])
+  port0 = hole(port0_at, at: [0, 0], d: 3.97, depth: 3)
+  frame port1_at = place(origin: [-57.025, -7, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  port1 = hole(port1_at, at: [0, 0], d: 3.97, depth: 3)
+  frame port2_at = place(origin: [0, 57.025, 0], z: [0, 1, 0], x: [0, 0, 1])
+  port2 = hole(port2_at, at: [0, 0], d: 3.97, depth: 3)
+  frame port3_at = place(origin: [0, -57.025, 0], z: [0, -1, 0], x: [0, 0, 1])
+  port3 = hole(port3_at, at: [0, 0], d: 3.97, depth: 3)
+  // Integration holes for the full rocket
+  // 3/16 in rivet holes: fixes the coupler to the upper tube
+  frame rivet_hole0_at = place(origin: [49.385, 28.512, 101.6], z: [0.866, 0.5, 0], x: [0, 0, 1])
+  rivet_hole0 = hole(rivet_hole0_at, at: [0, 0], d: 4.9, depth: 4)
+  frame rivet_hole1_at = place(origin: [-49.385, 28.512, 101.6], z: [-0.866, 0.5, 0], x: [0, 0, 1])
+  rivet_hole1 = hole(rivet_hole1_at, at: [0, 0], d: 4.9, depth: 4)
+  frame rivet_hole2_at = place(origin: [0, -57.025, 101.6], z: [0, -1, 0], x: [0, 0, 1])
+  rivet_hole2 = hole(rivet_hole2_at, at: [0, 0], d: 4.9, depth: 4)
+  // #2-56 shear pin holes, tap 2-56 after drilling with the booster on
+  frame drogue_pin_hole0_at = place(origin: [0, 57.025, -50.8], z: [0, 1, 0], x: [0, 0, 1])
+  drogue_pin_hole0 = hole(drogue_pin_hole0_at, at: [0, 0], d: 2.26, depth: 4)
+  frame drogue_pin_hole1_at = place(origin: [-49.385, -28.513, -50.8], z: [-0.866, -0.5, 0], x: [0, 0, 1])
+  drogue_pin_hole1 = hole(drogue_pin_hole1_at, at: [0, 0], d: 2.26, depth: 4)
+  frame drogue_pin_hole2_at = place(origin: [49.385, -28.513, -50.8], z: [0.866, -0.5, 0], x: [0, 0, 1])
+  drogue_pin_hole2 = hole(drogue_pin_hole2_at, at: [0, 0], d: 2.26, depth: 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 2
+part "C GY-521 MPU-6050" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#1d4fa0"
+  bought
+  mass 2 g
+  designation "GY-521 MPU-6050 6-axis IMU breakout"
+  // rough: common GY-521 outline, 21 x 16 mm, two 3 mm holes along the top edge
+  sketch pcb_plan on xz(0) { s = rect(21, 16, center: [0, 0]) }
+  pcb = extrude(pcb_plan, 1.6)
+  mounts = hole(pcb.front, at: [[-7.62, 5.08], [7.62, 5.08]], d: 3)
+  sketch pins_plan on xy(-7.9) { s = rect(20.32, 2.5, center: [0, 1.25]) }
+  pins = extrude(pins_plan, 2.54)
+  color pins.start "#141414"
+  color pins.end "#141414"
+  color pins.sides "#141414"
+  sketch mpu_plan on xy(-2) { s = rect(4, 0.9, center: [0, -2.05]) }
+  mpu = extrude(mpu_plan, 4)
+  color mpu.start "#202124"
+  color mpu.sides "#202124"
+  sketch ldo_plan on xy(-3) { s = rect(3, 1.1, center: [5.5, -2.15]) }
+  ldo = extrude(ldo_plan, 1.5)
+  color ldo.start "#202124"
+  color ldo.sides "#202124"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

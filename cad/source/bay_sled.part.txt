@@ -1,0 +1,26 @@
+partdown 2
+part "Sled, 1/8 in G10" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then drill as "Band saw and drill press"
+  or made by cnc_router
+  or made by waterjet
+  designation "G10 sheet 1/8 in, 280 x 70 mm"
+  param sled_len: length = 280 "Sled length"
+  param sled_w: length = 70 "Sled width"
+  // Face A (toward -Y) carries the altimeters, 9 V packs and pull-pin switches; face B the telemetry carrier
+  sketch plate_plan on xz { s = rect(sled_w, sled_len, corner: 4) }
+  plate = extrude(plate_plan, 3.175, both: true)
+  // 4-40 standoff holes for both altimeters and the telemetry carrier
+  alt1_holes = hole(plate.front, at: [[-26.25, 48.2], [-9.75, 48.2], [-26.25, 111.7], [-9.75, 111.7]], d: 3.0)
+  alt2_holes = hole(plate.front, at: [[-26.8, -121.8], [-9.2, -121.8], [-26.8, -48.2], [-9.2, -48.2]], d: 3.0)
+  carrier_holes = hole(plate.front, at: [[-28.5, 25.5], [28.5, 25.5], [-28.5, 128.5], [28.5, 128.5]], d: 3.0)
+  // M2 holes for the two pull-pin switches
+  switch_holes = hole(plate.front, at: [[12.5, 7], [22, 7], [-12.5, -7], [-22, -7]], d: 2.3)
+  // Wire pass at the centre, between the switches
+  wire_pass = hole(plate.front, at: [0, 0], d: 8)
+  // Slots for the zip ties that hold each 9 V pack, and the strap for the LiPo
+  sketch tie_plan on xz { s = repeat(rect(1.8, 4.6, corner: 0.8), at: [[0.35, 70], [0.35, -70], [33.65, 70], [33.65, -70], [0.35, 98], [0.35, -98], [33.65, 98], [33.65, -98]]) + repeat(rect(1.8, 13, corner: 0.8), at: [[-7.65, -30], [31.65, -30]]) }
+  tie_slots = cut(tie_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

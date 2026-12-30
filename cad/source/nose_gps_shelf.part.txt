@@ -1,0 +1,11 @@
+partdown 2
+part "GPS shelf, 1/8 in G10" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then grind
+  designation "G10 offcut 1/8 in, 24 x 30 mm"
+  // Epoxied square across the sled's forward edge, so the L76K patch looks up the nose, clear of the boards
+  sketch shelf_plan on xy(215) { s = rect(24, 30, center: [0, 0], corner: 2) }
+  shelf = extrude(shelf_plan, 3.175)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

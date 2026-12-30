@@ -1,0 +1,9 @@
+partdown 2
+part "5/16 in U-bolt, drogue harness anchor" {
+  material "Zinc-plated steel" (density: 0.00785 g/mm3)
+  color "#b8bcc0"
+  bought
+  designation "5/16-18 U-bolt, 1 in wide, with plate and nuts"
+  ubolt = tube(along: [[-13, 42, -657.3], [-13, 42, -615.3], [13, 42, -615.3], [13, 42, -657.3]], d: 7.94, bend: 9)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

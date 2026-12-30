@@ -1,0 +1,12 @@
+partdown 2
+part "#2-56 nylon shear pin" {
+  material "Nylon 6/6" (density: 0.00114 g/mm3)
+  color "#f2f0e8"
+  bought
+  designation "#2-56 x 1/4 in nylon screw"
+  sketch head_plan on xy { s = circle(d: 3.8) }
+  head = extrude(head_plan, 1.3)
+  sketch shank_plan on xy { s = circle(d: 2.1) }
+  shank = extrude(shank_plan, 5, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

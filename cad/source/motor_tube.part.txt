@@ -1,0 +1,12 @@
+partdown 2
+part "Motor mount tube, 54 mm, 18 in" {
+  material "Fiberglass/epoxy" (density: 0.0019 g/mm3, modulus: 17000 MPa, yield: 150 MPa, ultimate: 200 MPa)
+  color "#d9d4bc"
+  bought
+  designation "54 mm fiberglass motor mount tube (2.26 in OD), 18 in"
+  // why: 18 in takes the 54/852 case used here and longer 54 mm cases later
+  sketch mmt_plan on xy(-1094.5) { s = circle(d: 57.4) - circle(d: 54.1) }
+  mmt = extrude(mmt_plan, 457.2)
+  // rough: the aft 15 mm stands proud of the airframe for the retainer body
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

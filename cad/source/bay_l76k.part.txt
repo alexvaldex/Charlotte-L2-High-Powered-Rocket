@@ -1,0 +1,20 @@
+partdown 2
+part "B.1 L76K GPS module" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#1b1d22"
+  bought
+  mass 6 g
+  designation "Quectel L76K GPS module with patch antenna (Rokland)"
+  // rough: outline from the seller's drawing
+  sketch pcb_plan on xz(-19.038) { s = rect(20, 26, center: [17, 43], corner: 1) }
+  pcb = extrude(pcb_plan, 1.0)
+  // Ceramic patch antenna, sky side out
+  sketch patch_plan on xy(36.5) { s = rect(18, 4.5, center: [17, 21.288]) }
+  patch = extrude(patch_plan, 18)
+  color patch.end "#c9b38d"
+  color patch.sides "#c9b38d"
+  sketch feed_plan on xz(-24.038) { s = circle(d: 3.2, center: [17, 45.5]) }
+  feed = extrude(feed_plan, 0.5)
+  color feed.start "#d9dde2"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

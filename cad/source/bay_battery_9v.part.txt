@@ -1,0 +1,11 @@
+partdown 2
+part "9 V battery" {
+  material "Alkaline cell" (density: 0.0023 g/mm3)
+  mass 45 g
+  bought
+  designation "9 V alkaline battery (Energizer or Duracell)"
+  color "#2d2f33"
+  // Adafruit 1321 vendor STEP, turned so its length runs along Z
+  cell = import("bay_battery_9v.step", origin: place(origin: [-29, 0, -0.5], z: [0, 1, 0], x: [1, 0, 0]))
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

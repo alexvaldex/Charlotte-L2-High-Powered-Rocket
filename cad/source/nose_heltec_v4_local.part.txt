@@ -1,0 +1,40 @@
+partdown 2
+part "B.2 Heltec WiFi LoRa 32 V4" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#16181d"
+  bought
+  mass 11 g
+  designation "Heltec WiFi LoRa 32 V4 (ESP32-S3 + SX1262)"
+  // rough: outline and parts from Heltec's drawing, USB-C at the aft end; swap in their STEP when you have it
+  sketch pcb_plan on xz(0) { s = rect(25.4, 51.7, center: [0, 0], corner: 1) }
+  pcb = extrude(pcb_plan, 1.2)
+  sketch pins0_plan on xy(-22.86) { s = rect(2.54, 2.5, center: [-11.43, 1.25]) }
+  pins0 = extrude(pins0_plan, 45.72)
+  color pins0.start "#141414"
+  color pins0.end "#141414"
+  color pins0.sides "#141414"
+  sketch pins1_plan on xy(-22.86) { s = rect(2.54, 2.5, center: [11.43, 1.25]) }
+  pins1 = extrude(pins1_plan, 45.72)
+  color pins1.start "#141414"
+  color pins1.end "#141414"
+  color pins1.sides "#141414"
+  sketch oled_frame_plan on xy(-3.85) { s = rect(24.6, 1.6, center: [0, -2]) }
+  oled_frame = extrude(oled_frame_plan, 26.7)
+  color oled_frame.start "#0b0b0c"
+  sketch oled_plan on xy(0.15) { s = rect(21.8, 0.6, center: [0, -3.1]) }
+  oled = extrude(oled_plan, 19.7)
+  color oled.start "#1e2a3a"
+  sketch usbc_plan on xy(-26.85) { s = rect(9, 3.2, center: [0, -2.8]) }
+  usbc = extrude(usbc_plan, 7.3)
+  color usbc.start "#c3c7cc"
+  color usbc.end "#c3c7cc"
+  color usbc.sides "#c3c7cc"
+  sketch shield_plan on xy(-17.85) { s = rect(14, 2, center: [0, -2.2]) }
+  shield = extrude(shield_plan, 12)
+  color shield.start "#c3c7cc"
+  color shield.sides "#c3c7cc"
+  sketch ipex_plan on xz(1.2) { s = circle(d: 2.6, center: [8.5, 23.35]) }
+  ipex = extrude(ipex_plan, 1.4)
+  color ipex.end "#d8b04c"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

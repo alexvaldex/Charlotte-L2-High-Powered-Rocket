@@ -1,0 +1,11 @@
+partdown 2
+part "54 mm screw-on retainer body" {
+  material "6061-T6"
+  color "#c43a31"
+  bought
+  designation "54 mm screw-on motor retainer (body)"
+  // rough: generic screw-on retainer; check the length of the one you buy against the 15 mm the motor tube stands proud
+  sketch body_plan on xy(-1094.5) { s = circle(d: 63.5) - circle(d: 57.4) }
+  body = extrude(body_plan, 14)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

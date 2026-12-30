@@ -1,0 +1,10 @@
+partdown 2
+part "Epoxy fillet, fin to airframe, one side" {
+  material "Epoxy, thickened" (density: 0.0013 g/mm3)
+  color "#6b6455"
+  made by glue as "Thickened epoxy fillet, both sides"
+  // rough: 8 mm legs drawn straight; tool them to a 1/2 in radius cove. Internal tab fillets are left out
+  sketch bead_plan on xy(-1054.1) { s = path([58.378, 1.587], line([66.378, 1.587]), line([57.608, 9.588]), arc([58.378, 1.587], center: [0, 0], way: cw)) }
+  bead = extrude(bead_plan, 200)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

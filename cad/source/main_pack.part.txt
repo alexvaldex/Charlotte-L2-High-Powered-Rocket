@@ -1,0 +1,13 @@
+partdown 2
+part "Main 60 in chute in Nomex blanket" {
+material "Nylon fabric" (density: 0.0006 g/mm3)
+  color "#d9b65a"
+  made by sew
+  mass 360 g
+  designation "60 in 12-gore main (his own) in an 18 in Nomex blanket"
+  // rough: burrito-wrapped; shroud lines and the cord to the harness are left out
+  sketch pack_plan on xy(462) { s = circle(d: 100, center: [0, 0]) }
+  pack = extrude(pack_plan, 310)
+  soft = fillet(edges(pack.start) + edges(pack.end), 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "Barrier terminal strip, 4 position" {
+  material "PA12"
+  color "#1d1d1f"
+  bought
+  designation "4-position barrier terminal strip, 9.5 mm pitch"
+  sketch base_plan on xy { s = rect(48, 12, corner: 1) }
+  base = extrude(base_plan, 3)
+  sketch body_plan on xy(3) { s = rect(40, 12, corner: 1) }
+  body = extrude(body_plan, 7)
+  // Barriers between the four screw positions
+  sketch wall_plan on xy(10) { s = repeat(rect(1.6, 12), at: [[-19.2, 0], [-9.5, 0], [0, 0], [9.5, 0], [19.2, 0]]) }
+  walls = extrude(wall_plan, 3)
+  mount = hole(base.end, at: [[23, 0], [-23, 0]], d: 3.2)
+  // Screw heads, one per e-match lead
+  sketch heads_plan on xy(10) { s = repeat(circle(d: 6), at: [[-14.25, 0], [-4.75, 0], [4.75, 0], [14.25, 0]]) }
+  heads = extrude(heads_plan, 1.8)
+  color heads.end "#c0c4c9"
+  color heads.sides "#c0c4c9"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

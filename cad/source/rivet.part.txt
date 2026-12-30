@@ -1,0 +1,12 @@
+partdown 2
+part "3/16 in nylon push rivet" {
+  material "Nylon 6/6" (density: 0.00114 g/mm3)
+  color "#2a2a2a"
+  bought
+  designation "3/16 in nylon push rivet"
+  sketch head_plan on xy { s = circle(d: 9.5) }
+  head = extrude(head_plan, 1.6)
+  sketch shank_plan on xy { s = circle(d: 4.7) }
+  shank = extrude(shank_plan, 6, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

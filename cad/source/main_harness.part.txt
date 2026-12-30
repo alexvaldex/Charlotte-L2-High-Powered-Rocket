@@ -1,0 +1,13 @@
+partdown 2
+part "Main harness, 9/16 in tubular nylon, folded" {
+material "Nylon fabric" (density: 0.0006 g/mm3)
+  color "#b3262e"
+  made by sew
+  mass 290 g
+  designation "9/16 in tubular Kevlar-sleeved nylon harness, about 26 ft"
+  // rough: z-folded and rubber-banded; the cord to each quick link is left out
+  sketch pack_plan on xy(292) { s = circle(d: 76, center: [0, 0]) }
+  pack = extrude(pack_plan, 140)
+  soft = fillet(edges(pack.start) + edges(pack.end), 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "54 mm screw-on retainer cap" {
+  material "6061-T6"
+  color "#c43a31"
+  bought
+  designation ""
+  sketch half_plan on xz { s = polygon([[22.25, -1104], [33.5, -1104], [33.5, -1084], [31.85, -1084], [31.85, -1098.5], [22.25, -1098.5]]) }
+  body = revolve(half_plan, axis: y)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "C carrier board, perfboard" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#c79a5b"
+  made by saw then drill
+  designation "Perfboard, cut to 36 x 124 mm"
+  sketch board_plan on xz(0) { s = rect(36, 124, center: [0, 0], corner: 2) }
+  board = extrude(board_plan, 1.6)
+  mounts = hole(board.front, at: [[-15, -58.5], [-15, 58.5], [15, -58.5], [15, 58.5]], d: 3.2)
+  standoff_holes = hole(board.front, at: [[-7.62, 19.88], [7.62, 19.88], [-10.16, 43.35], [10.16, 43.35]], d: 2.2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Hex nut 4-40" {
+  material "1018 steel"
+  color "#a9aeb4"
+  bought
+  designation "4-40 hex nut"
+  sketch hex_plan on xy { s = ngon(6, across: 6.35) - circle(d: 2.9) }
+  hex = extrude(hex_plan, 2.38)
+  edge_bevel = chamfer(edges(hex.start, hex.sides) + edges(hex.end, hex.sides), 0.254)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

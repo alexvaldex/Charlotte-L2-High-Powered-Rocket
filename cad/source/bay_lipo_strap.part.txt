@@ -1,0 +1,10 @@
+partdown 2
+part "Hook-and-loop strap 12 mm" {
+  material "PA12"
+  color "#202022"
+  bought
+  designation "Hook-and-loop strap 12 x 200 mm"
+  sketch loop_plan on xy(-36) { s = rect(40.3, 13.675, center: [0, 4], corner: 1.5) - rect(38.3, 11.275, center: [0, 4], corner: 0.6) }
+  loop = extrude(loop_plan, 12)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

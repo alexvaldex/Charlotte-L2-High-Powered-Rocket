@@ -1,0 +1,19 @@
+partdown 2
+part "Pin guide block, G10" {
+  material "G10" (density: 0.00185 g/mm3, modulus: 18000 MPa, yield: 200 MPa, ultimate: 260 MPa)
+  color "#c9c78e"
+  made by saw then drill
+  designation "G10 offcut, 8 x 18 x 10 mm"
+  // why: holds the pin square under the middle of the SS-5GL lever (safety review: pin on the lever centreline)
+  sketch block_plan on xy(7) { s = rect(8, 11, center: [10.75, -14.487]) }
+  block = extrude(block_plan, 9.5)
+  // Foot bonded to the sled face, under the switch lever's free end
+  sketch foot_plan on xy(7) { s = rect(8, 7.6, center: [10.75, -5.388]) }
+  foot = extrude(foot_plan, 3.5)
+  sketch way_plan on xz(8.988) { s = circle(d: 2.8, center: [10.75, 12]) }
+  pin_way = cut(way_plan)
+  // Counterbore for the O-ring that holds the pin in (about 1 lbf to pull)
+  sketch seat_plan on xz(19.987) { s = circle(d: 4.6, center: [10.75, 12]) }
+  oring_seat = cut(seat_plan, depth: 1.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

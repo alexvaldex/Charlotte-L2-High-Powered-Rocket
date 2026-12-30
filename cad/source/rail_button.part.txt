@@ -1,0 +1,16 @@
+partdown 2
+part "1515 rail button" {
+  material "Acetal (Delrin)" (density: 0.00141 g/mm3)
+  color "#efeee9"
+  bought
+  designation "1515 rail button with #10 screw"
+  // rough: generic 1515 button sizes; local +Z points away from the airframe
+  sketch base_plan on xy { s = circle(d: 17) - circle(d: 4.9) }
+  base = extrude(base_plan, 2.5)
+  sketch waist_plan on xy(2.5) { s = circle(d: 9.5) - circle(d: 4.9) }
+  waist = extrude(waist_plan, 6.5)
+  sketch cap_plan on xy(9) { s = circle(d: 17) - circle(d: 4.9) }
+  cap = extrude(cap_plan, 3.2)
+  soft = chamfer(edges(cap.end, cap.sides), 0.6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

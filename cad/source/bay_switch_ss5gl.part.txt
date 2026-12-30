@@ -1,0 +1,31 @@
+partdown 2
+part "Pull-pin switch Omron SS-5GL" {
+  material "PA12"
+  color "#1b1b1b"
+  bought
+  designation "Omron SS-5GL lever microswitch"
+  mass 1.6 g
+  // Body lies on face A; the lever faces the pin at Z = 0, the pin holds it pressed (pin in = NC open = OFF)
+  sketch body_plan on xy(1.9) { s = rect(19.8, 6.4, center: [17.9, -4.788]) }
+  body = extrude(body_plan, 10.2)
+  mount = hole(body.front, at: [[12.5, 7], [22, 7]], d: 2.3)
+  // Hinged lever, held flat against the body by the pin
+  sketch lever_plan on xy(1.25) { s = rect(16.5, 3.8, center: [18.75, -5.088]) }
+  lever = extrude(lever_plan, 0.65)
+  color lever.start "#c7ccd1"
+  color lever.sides "#c7ccd1"
+  // Solder tabs: COM, NC, NO
+  sketch tab0_plan on xy(12.1) { s = rect(3.2, 0.8, center: [10.5, -4.787]) }
+  tab0 = extrude(tab0_plan, 3.5)
+  color tab0.sides "#d9b44a"
+  color tab0.end "#d9b44a"
+  sketch tab1_plan on xy(12.1) { s = rect(3.2, 0.8, center: [17.9, -4.787]) }
+  tab1 = extrude(tab1_plan, 3.5)
+  color tab1.sides "#d9b44a"
+  color tab1.end "#d9b44a"
+  sketch tab2_plan on xy(12.1) { s = rect(3.2, 0.8, center: [25.3, -4.787]) }
+  tab2 = extrude(tab2_plan, 3.5)
+  color tab2.sides "#d9b44a"
+  color tab2.end "#d9b44a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

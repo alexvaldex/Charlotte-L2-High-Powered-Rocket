@@ -1,0 +1,12 @@
+partdown 2
+part "#10-24 x 3/4 in screw" {
+  material "Zinc-plated steel" (density: 0.00785 g/mm3)
+  color "#8f949a"
+  bought
+  designation "#10-24 x 3/4 in pan head screw, stainless"
+  sketch head_plan on xy { s = circle(d: 9.5) }
+  head = extrude(head_plan, 3.2)
+  sketch shank_plan on xy { s = circle(d: 4.8) }
+  shank = extrude(shank_plan, 19, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

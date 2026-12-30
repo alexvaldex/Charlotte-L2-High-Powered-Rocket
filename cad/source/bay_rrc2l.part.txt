@@ -1,0 +1,32 @@
+partdown 2
+part "A.1 Missile Works RRC2L" {
+  material "FR4" (density: 0.0019 g/mm3)
+  color "#1f6b3a"
+  bought
+  designation "Missile Works RRC2L altimeter"
+  mass 14 g
+  // rough: board outline and parts from the maker's photos; check against the real board
+  sketch pcb_plan on xz(7.938) { s = rect(22.9, 69.9, center: [-18, 79.95], corner: 1) }
+  pcb = extrude(pcb_plan, 1.6)
+  mounts = hole(pcb.front, at: [[-26.25, 48.2], [-9.75, 48.2], [-26.25, 111.7], [-9.75, 111.7]], d: 3.2)
+  // Screw terminals: battery, switch, drogue, main
+  sketch terminals_plan on xy(99.15) { s = rect(21, 9.5, center: [-18, -14.288]) }
+  terminals = extrude(terminals_plan, 7.5)
+  color terminals.end "#2f8f46"
+  sketch tscrews_plan on xz(19.038) { s = repeat(circle(d: 2.6), at: [[-26.75, 102.9], [-23.25, 102.9], [-19.75, 102.9], [-16.25, 102.9], [-12.75, 102.9], [-9.25, 102.9]]) }
+  tscrews = cut(tscrews_plan, depth: 1.2)
+  // Piezo beeper
+  sketch beeper_plan on xz(9.537) { s = circle(d: 12, center: [-18, 57]) }
+  beeper = extrude(beeper_plan, 7.5)
+  color beeper.end "#151515"
+  color beeper.sides "#151515"
+  // Processor and barometer under a foam light shield
+  sketch mcu_plan on xy(82.5) { s = rect(7, 1, center: [-18, -10.037]) }
+  mcu = extrude(mcu_plan, 7)
+  color mcu.end "#202124"
+  sketch foam_plan on xy(70) { s = rect(12, 3, center: [-18, -11.037]) }
+  foam = extrude(foam_plan, 8)
+  color foam.end "#e2d24a"
+  color foam.sides "#e2d24a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

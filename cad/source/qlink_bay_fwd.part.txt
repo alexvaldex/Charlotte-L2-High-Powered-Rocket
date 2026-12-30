@@ -1,0 +1,10 @@
+partdown 2
+part "1/4 in quick link" {
+  material "Stainless steel" (density: 0.00785 g/mm3)
+  color "#9aa0a6"
+  bought
+  designation "1/4 in stainless quick link (screw-gate), 1,700 lb WLL class"
+  // rough: drawn as a closed oval through the eye; the gate is not shown
+  link = tube(along: [[0, -11, 276], [0, -11, 226], [0, 11, 226], [0, 11, 276], [0, -11, 276]], d: 6.35, bend: 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

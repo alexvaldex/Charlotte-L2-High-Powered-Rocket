@@ -1,0 +1,11 @@
+partdown 2
+part "C LiPo 500 mAh (Adafruit 1578)" {
+  material "Lithium polymer cell" (density: 0.0022 g/mm3)
+  mass 10.5 g
+  bought
+  color "#c7c9cc"
+  designation "Adafruit LiPo 3.7 V 500 mAh (1578), JST-PH"
+  // Adafruit 1578 vendor STEP
+  cell = import("nose_lipo_500.step")
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

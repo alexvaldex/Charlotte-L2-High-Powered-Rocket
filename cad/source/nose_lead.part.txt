@@ -1,0 +1,13 @@
+partdown 2
+part "Main harness, nose end, folded" {
+material "Nylon fabric" (density: 0.0006 g/mm3)
+  color "#b3262e"
+  made by sew
+  mass 60 g
+  designation ""
+  // rough: the last few feet of the main harness, to the nose eyebolt
+  sketch pack_plan on xy(790) { s = circle(d: 70, center: [0, 0]) }
+  pack = extrude(pack_plan, 90)
+  soft = fillet(edges(pack.start) + edges(pack.end), 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

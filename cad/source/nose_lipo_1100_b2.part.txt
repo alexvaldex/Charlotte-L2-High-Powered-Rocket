@@ -1,0 +1,17 @@
+partdown 2
+part "B.2 LiPo 1100 mAh" {
+  material "Lithium polymer cell" (density: 0.0022 g/mm3)
+  mass 22 g
+  bought
+  color "#c7c9cc"
+  designation "1S 3.7 V 1100 mAh LiPo with micro JST 1.25 (Rokland)"
+  sketch pouch_plan on xy(-72) { s = rect(34, 8, center: [0, -5.588], corner: 1.5) }
+  pouch = extrude(pouch_plan, 46)
+  soft = fillet(edges(pouch.start, pouch.sides), 1)
+  // Protection board end, under yellow tape
+  sketch pcm_plan on xy(-26) { s = rect(32, 6, center: [0, -5.088]) }
+  pcm = extrude(pcm_plan, 4)
+  color pcm.end "#e3b23c"
+  color pcm.sides "#e3b23c"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

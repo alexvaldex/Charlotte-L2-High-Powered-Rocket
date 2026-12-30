@@ -1,0 +1,16 @@
+partdown 2
+part "Motor: AeroTech RMS-54/852 case, J460T reload" {
+  material "6061-T6"
+  color "#b9bcc0"
+  bought
+  mass 833 g
+  com [0, 0, -977.5]
+  designation "AeroTech RMS-54/852 case with J460T-14A reload"
+  // why: stand-in shape at the real length and loaded mass; the case is a sealed bought motor
+  // rough: 1.8 s burn, 460 N average, 850 Ns total; check the delay is unused (altimeters fire the charges)
+  sketch half_plan on xz { s = polygon([[0, -1112.5], [18, -1112.5], [16, -1098.5], [28.5, -1098.5], [28.5, -1094.5], [27, -1094.5], [27, -862.5], [24, -862.5], [24, -859.5], [0, -859.5]]) }
+  body = revolve(half_plan, axis: y)
+  sketch throat_plan on xy(-1102.5) { s = circle(d: 26) }
+  nozzle_exit = cut(throat_plan, depth: 10)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

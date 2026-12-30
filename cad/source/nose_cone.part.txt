@@ -1,0 +1,26 @@
+partdown 2
+part "Nose cone, 450 mm tangent ogive with 4 in shoulder" {
+  material "Fiberglass/epoxy" (density: 0.0019 g/mm3, modulus: 17000 MPa, yield: 150 MPa, ultimate: 200 MPa)
+  color "#e4e1cf"
+  made by layup then saw then drill as "Wet layup on a male plug"
+  or made by layup as "Bought filament-wound fiberglass nose cone"
+  designation "4.6 in fiberglass tangent-ogive nose cone, 450 mm, 4 in shoulder"
+  // rough: wall 1.35 mm from 3 plies of 10 oz glass; measure your layup
+  // Outer ogive meets the 4.6 in airframe flush; the shoulder is the same 4.49 in coupler OD as the bay
+  sketch profile on xz { s = path([55.025, -101.6], line([57.025, -101.6]), line([57.025, 0]), line([58.4, 0]), spline([[57.379, 60], [54.311, 120], [49.187, 180], [41.987, 240], [32.687, 300], [21.252, 360], [10.061, 410], [0, 450]]), line([0, 440]), spline([[6.289, 420], [19.902, 360], [31.337, 300], [40.637, 240], [47.837, 180], [52.961, 120], [56.029, 60], [57.043, 5]]), line([55.025, 5])) }
+  shell_body = revolve(profile, axis: y)
+  // 5/32 in pull-pin holes through the exposed cone wall, just forward of the airframe joint
+  frame b2_pin_at = place(origin: [10.75, -60, 12], z: [0, -1, 0], x: [1, 0, 0])
+  b2_pin_hole = hole(b2_pin_at, at: [0, 0], d: 3.97, depth: 6)
+  frame c_pin_at = place(origin: [-10.75, 60, 12], z: [0, 1, 0], x: [-1, 0, 0])
+  c_pin_hole = hole(c_pin_at, at: [0, 0], d: 3.97, depth: 6)
+  // Integration holes for the full rocket
+  // #2-56 shear pin holes in the shoulder, drilled with the upper tube on
+  frame shear_pin_hole0_at = place(origin: [0, 57.025, -38.1], z: [0, 1, 0], x: [0, 0, 1])
+  shear_pin_hole0 = hole(shear_pin_hole0_at, at: [0, 0], d: 2.26, depth: 4)
+  frame shear_pin_hole1_at = place(origin: [-49.385, -28.513, -38.1], z: [-0.866, -0.5, 0], x: [0, 0, 1])
+  shear_pin_hole1 = hole(shear_pin_hole1_at, at: [0, 0], d: 2.26, depth: 4)
+  frame shear_pin_hole2_at = place(origin: [49.385, -28.513, -38.1], z: [0.866, -0.5, 0], x: [0, 0, 1])
+  shear_pin_hole2 = hole(shear_pin_hole2_at, at: [0, 0], d: 2.26, depth: 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

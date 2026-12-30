@@ -1,0 +1,34 @@
+VALDEX REV H GROUND AND TELEMETRY PACKAGE
+
+What goes where
+  VDX_Telemetry/   B.1 av bay board (Heltec V4 + L76K + BMP280). Channel B, 921.5 MHz.
+  RTV_Tracker/     B.2 nose board (Heltec V4 + L76K). Set RTV_CHANNEL 'A' (906.5 MHz).
+  VDX_Ground/      Both ground handhelds. Flash once, then hold PRG 2 s to swap A/B.
+                   Set RTV_DEFAULT_CHANNEL to 'B' on the unit that stays at the Mac.
+  Valdex_Mission_Control.html   Open in Chrome on the Mac. No install, works offline.
+
+Arduino libraries
+  RadioLib, TinyGPSPlus, ThingPulse SSD1306, Adafruit BMP280 (+ Adafruit Unified Sensor).
+  Board: Heltec WiFi LoRa 32 V4 (ESP32-S3), USB CDC on boot enabled.
+
+BMP280 wiring (B.1 only)
+  3V3 -> VCC, GND -> GND, GPIO4 -> SDA, GPIO6 -> SCL.
+  Six-pin boards: CSB to 3V3, SDO to GND (address 0x76). Never use GPIO5 or GPIO7 (radio front end).
+
+At the field
+  1. Plug the channel-B ground unit into the Mac. Open Mission Control, press Connect receiver, pick the port.
+  2. Optional: plug the channel-A unit in too and press Connect again. Both trackers then show.
+  3. Power B.1, B.2 and C at the prep table. Wait for the Pad state and GPS fixes on screen.
+  4. After landing press Find. Scan the QR code with your phone, or carry the handheld.
+  5. Save log before closing the tab. The last live session is also kept in the browser.
+
+Flight log on B.1
+  The board records 20 Hz from 2 s before launch to 30 s after landing.
+  Over USB at 115200: LIST, DUMP <n>, ERASE. Paste a DUMP into a .txt file to keep it.
+
+Videos
+  Cinematic (key C) hides the controls and slowly orbits the 3D view. Record saves the tab as a video.
+  Privacy hides coordinates and map links before you post anything.
+
+Untested on hardware. Bench-test every board (walk test, baro in a jar, RF next to the altimeters)
+before it flies. Telemetry has no connection to the recovery altimeters.

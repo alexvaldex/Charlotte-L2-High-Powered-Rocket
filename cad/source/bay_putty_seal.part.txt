@@ -1,0 +1,12 @@
+partdown 2
+part "Putty seal" {
+  material "Duct-seal putty" (density: 0.0016 g/mm3)
+  color "#7d7f7a"
+  bought
+  designation "Duct-seal or modeling-clay putty"
+  // Packed over each wire pass on the inner face so ejection gas cannot reach the electronics
+  sketch blob_plan on xy { s = circle(d: 10) }
+  blob = extrude(blob_plan, 3.5)
+  dome = fillet(edges(blob.end, blob.sides), 3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
