@@ -9,7 +9,6 @@ Charlotte is a Level 2 high power rocket. It flies on a J motor, carries black p
 - **Local rules.** Launches need a sanctioned launch, an FAA waiver for the site and compliance with local, state and federal law on motors and energetics.
 
 ## In the shop
-
 - **Composites.** Wear nitrile gloves, eye protection and a respirator when sanding cured glass. Mix epoxy in a ventilated space. Mixed epoxy left in a deep cup heats itself and can smoke; spread leftovers thin before you throw them out.
 - **Black powder and e-matches.** Store them away from the electronics bench. Never connect an e-match to a powered altimeter on the bench. Use test lamps (sheet 15 and 26 of the Rev H set) until the ground test.
 - **LiPo cells.** Every pack in this build is a protected 1S cell. Meter the JST polarity before plugging into any board, because JST-PH polarity is not standard between vendors. Charge on a non-flammable surface.
